@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nube de grafos | Shortest Path Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="graph.css" />
+  <style>
+    /* Compact quick instructions styling to avoid layout shifts */
+    .quick-instructions summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; }
+    .quick-instructions summary::-webkit-details-marker { display: none; }
+    .quick-instructions summary::after { content: ' ▾'; float: right; color: #475569; }
+    .quick-instructions[open] summary::after { content: ' ▴'; }
+    .quick-instructions ul { margin: 0.5rem 0 0 1rem; padding: 0; }
+    @media (max-width:900px) { .quick-instructions summary::after { float:none; } }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div>
+        <p class="eyebrow">Proyecto para portafolio</p>
+        <h1>Shortest Path Studio</h1>
+      </div>
+      <p class="tagline">Explora un grafo abstracto con pesos y direcciones; arrastra los marcadores para iniciar y terminar la ruta más corta mientras todo ocurre en tu navegador.</p>
+    </header>
+    <section class="graph-panel">
+      <div class="graph-area">
+        <svg id="graph" role="img" aria-label="Grafo abstracto con nodos dirigidos, pesos y ruta" viewBox="0 0 420 360"></svg>
+        <div class="graph-legend">
+          <div><span class="legend-dot start"></span> Origen</div>
+          <div><span class="legend-dot end"></span> Destino</div>
+          <div><span class="legend-dot route"></span> Ruta</div>
+          <div class="legend-weight"> ⚡ Grosor ↔ peso</div>
+          <div class="legend-arrow">➤ Arista dirigida</div>
+        </div>
+      </div>
+      <aside>
+        <h2>Ruta más corta</h2>
+        <p>Origen: <strong id="origin-node">--</strong></p>
+        <p>Destino: <strong id="destination-node">--</strong></p>
+        <p class="distance">Distancia total: <strong id="distance">0.00 u</strong></p>
+        <p id="status" class="status">Selecciona dos nodos para activar la ruta; los pesos y direcciones definen el coste y sentido de cada conexión.</p>
+
+        <details class="quick-instructions" aria-label="Cómo usar rápidamente">
+          <summary>Cómo usar</summary>
+          <ul>
+            <li><strong>Añadir nodo:</strong> pulsa <em>Añadir nodo</em> y arrástralo (o usa Tab + flechas).</li>
+            <li><strong>Unir:</strong> activa <em>Unir</em> y pulsa en dos nodos para crear una arista.</li>
+            <li><strong>Dirigir:</strong> activa <em>Dirigir</em> y selecciona A → B para crear la dirección.</li>
+            <li><strong>Origen/Destino:</strong> pulsa <em>Añadir origen/destino</em> y arrastra para anclar (snap) o intercambiar.</li>
+            <li><strong>Crear ejemplo:</strong> carga un grafo de muestra para probar.</li>
+          </ul>
+        </details>
+
+        <p class="hint">La ruta usa A* en el navegador y respeta direcciones. Expande "Cómo usar (rápido)" si necesitas la guía.</p>
+      </aside>
+    </section>
+  </div>
+  <script type="module" src="graph.js"></script>
+</body>
+</html>

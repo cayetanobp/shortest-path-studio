@@ -1,0 +1,344 @@
+:root {
+  color-scheme: light;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --forest: #1e3c72;
+  --sunset: #ff6b6b;
+  --sand: #f7f4ec;
+  --ink: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top right, #e4ecff, #fdf6ec 45%, #f7f4ec);
+  color: var(--ink);
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 2rem clamp(1rem, 4vw, 3rem) 3rem;
+  gap: 1.5rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: #64748b;
+  margin: 0 0 0.35rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.tagline {
+  margin: 0;
+  max-width: 40ch;
+  color: #475569;
+}
+
+.graph-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 1.5rem;
+}
+
+.graph-area {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(244, 248, 255, 0.8));
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 420px;
+  box-shadow: 0 20px 35px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+.graph-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.btn {
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: #ffffff;
+  cursor: pointer;
+}
+
+#graph {
+  width: 100%;
+  height: 360px;
+  background: radial-gradient(circle at 20% 10%, rgba(14, 60, 100, 0.04), transparent 25%);
+  border-radius: 0.85rem;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: inset 0 0 30px rgba(15, 23, 42, 0.04);
+}
+
+.graph-area svg {
+  width: 100%;
+  height: 360px;
+  touch-action: none;
+}
+
+.edges line {
+  stroke: rgba(15, 23, 42, 0.3);
+  stroke-linecap: round;
+  transition: stroke 200ms ease, stroke-width 200ms ease;
+}
+
+/* Bidirectional edges show no arrow and are rendered like regular edges */
+/* visually they are identical to directed edges but without the arrowhead */
+
+
+.edges line.edge-highlight {
+  stroke: var(--sunset);
+  stroke-opacity: 0.95;
+  stroke-width: 5;
+}
+
+.edge-labels text {
+  font-size: 10px;
+  fill: rgba(15, 23, 42, 0.6);
+  font-family: "Space Grotesk", monospace;
+  pointer-events: none;
+}
+
+.node {
+  fill: #ffffff;
+  stroke: rgba(15, 23, 42, 0.3);
+  stroke-width: 1.5;
+  /* animate fill and stroke but avoid transforming (no layout/position shifts on hover) */
+  transition: fill 120ms ease, stroke 120ms ease, stroke-width 120ms ease, filter 120ms ease;
+  /* keep stroke width constant when scaling to avoid visual jump */
+  vector-effect: non-scaling-stroke;
+  pointer-events: all;
+}
+
+.node:hover {
+  /* highlight visually without scaling to avoid displacement */
+  stroke: var(--forest);
+  stroke-width: 2.2;
+  filter: drop-shadow(0 6px 8px rgba(14,165,233,0.08));
+}
+
+/* Selected node when joining */
+.node-selected {
+  stroke: var(--forest);
+  stroke-width: 2.2;
+}
+
+/* Active toggle button */
+.graph-controls button[aria-pressed="true"], .graph-controls .active {
+  background: linear-gradient(180deg,#ffefef,#fff);
+  border-color: rgba(255,107,107,0.18);
+}
+
+/* Edge visuals */
+.edge-line {
+  stroke: rgba(15, 23, 42, 0.22);
+  stroke-linecap: round;
+}
+
+.edge-labels text {
+  font-size: 10px;
+  fill: rgba(15, 23, 42, 0.7);
+  font-family: "Space Grotesk", monospace;
+  pointer-events: none;
+}
+.node-label {
+  font-size: 11px;
+  text-anchor: middle;
+  fill: #475569;
+  font-family: "Space Grotesk", monospace;
+  pointer-events: none;
+}
+
+/* Framed label styles */
+.node-label-group rect {
+  /* background for the label */
+  /* slightly more translucent so underlying content is subtly visible */
+  fill: rgba(255,255,255,0.7);
+  stroke: rgba(15,23,42,0.06);
+  stroke-width: 1;
+}
+
+/* Make bidirectional edges visually identical to the rest */
+.edges line.edge-bidirectional {
+  stroke: rgba(15, 23, 42, 0.3);
+}
+
+.handle {
+  fill: transparent;
+  stroke-width: 2;
+  cursor: grab;
+  transition: transform 80ms ease, filter 120ms ease, opacity 120ms ease;
+  will-change: transform, opacity;
+}
+
+.handle:active,
+.handle.dragging {
+  cursor: grabbing;
+  transform: scale(1.05);
+  filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.08));
+}
+
+.handle:focus {
+  outline: 3px solid rgba(14,165,233,0.18);
+  outline-offset: 4px;
+}
+
+.node-near {
+  /* visual highlight when handle is near — do not scale to avoid repositioning */
+  fill: #fef3c7;
+  stroke: #f59e0b;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 6px 8px rgba(245,158,11,0.06));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handle,
+  .node,
+  .node-near,
+  .route-line {
+    transition: none !important;
+  }
+} 
+
+.handle-origin {
+  fill: rgba(14, 165, 233, 0.15);
+  stroke: #0ea5e9;
+}
+
+.handle-destination {
+  fill: rgba(255, 107, 107, 0.17);
+  stroke: #ff6b6b;
+}
+
+.node-start {
+  fill: #0ea5e9;
+}
+
+.node-destination {
+  fill: #ff6b6b;
+}
+
+.node-path {
+  fill: #ffd6d6;
+  stroke: #ff6b6b;
+}
+
+.route-line {
+  stroke: #ff6b6b;
+  stroke-opacity: 0.95;
+}
+
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  color: #475569;
+  font-size: 0.85rem;
+}
+
+.graph-legend .legend-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 0.4rem;
+}
+
+.graph-legend .legend-dot.start {
+  background: #0ea5e9;
+}
+
+.graph-legend .legend-dot.end {
+  background: #ff6b6b;
+}
+
+.graph-legend .legend-dot.route {
+  background: #ffd6d6;
+  border: 1px solid #ff6b6b;
+}
+
+.legend-weight,
+.legend-arrow {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.legend-weight span,
+.legend-arrow span {
+  font-size: 0.95rem;
+}
+
+aside {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  position: relative;
+  box-shadow: 0 20px 35px rgba(15, 23, 42, 0.12);
+}
+
+aside h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+aside p {
+  margin: 0.35rem 0;
+  font-size: 0.95rem;
+  color: #1f2937;
+}
+
+.distance strong {
+  font-size: 1.2rem;
+  color: var(--sunset);
+}
+
+.status {
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border-radius: 0.75rem;
+  background: #f1f5f9;
+  font-size: 0.9rem;
+}
+
+.hint {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+@media (max-width: 900px) {
+  .graph-panel {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    order: -1;
+  }
+}
